@@ -1,0 +1,24 @@
+Malformed Jinja in a value exits 2 with the template error on stderr, not a traceback.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.count: "23"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md count="{{ macro( }}"
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- exit --
+2
+-- stdout --
+-- stderr --
+error: value '{{ macro( }}': TemplateSyntaxError: unexpected '}', expected ')'

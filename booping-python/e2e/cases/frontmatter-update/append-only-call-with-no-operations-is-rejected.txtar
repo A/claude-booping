@@ -1,0 +1,15 @@
+An append-only-shaped call carrying no operations at all still exits 1 with the nothing-to-do error.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+sessions: null
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md
+-- exit --
+1
+-- stdout --
+-- stderr --
+error: nothing to do: provide key=value pairs, --append and/or --remove

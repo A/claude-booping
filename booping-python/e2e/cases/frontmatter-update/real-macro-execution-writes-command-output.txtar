@@ -1,0 +1,36 @@
+Gap case: a macro declared as a real shell command (`echo 1`) executes through the CLI subprocess boundary — the asserted value `1` can only come from running it. Deterministic: no clock, git, or network.
+
+-- fixtures/xdg/booping/config.yaml --
+core:
+  macros:
+    one:
+      command: ["echo", "1"]
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md answer="{{ macro('core.macros.one') }}"
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+answer: 1
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++answer: 1
+ ---
+ # Body
+-- stderr --
+updated plan.md: answer=1
