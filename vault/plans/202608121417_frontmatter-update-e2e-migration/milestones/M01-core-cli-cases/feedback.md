@@ -1,0 +1,7 @@
+# M01 feedback
+
+**Blocked (1/2)**: Task 1.2's newline/tab gap case covers only the tab half — no case passes a newline-bearing value, so the DoD line "Newline/tab gap case asserts the value round-trips through the file unmangled or errors cleanly" is not met.
+
+What was checked: `git status --short` and the case files under `booping-python/e2e/cases/frontmatter-update/`. `tab-bearing-values-through-coercion.txtar` passes `summary='a<TAB>b'` and asserts `summary: "a\tb"`; its description records that a newline "cannot be expressed in a one-line `cmd` section" and drops that half. The plan names "newline/tab-bearing value (gap case)" in Task 1.2, so the newline half is in scope. Everything else in M01, M02 and M03 checked out against its DoD and is left in the working tree as is.
+
+What the next attempt must do: keep all existing work. Make the gap case carry a value holding a newline (and a tab) through the CLI — the `cmd` line cannot hold a raw newline, but the value does not have to be typed literally on it: a value can reach the file through another route the CLI supports (read `booping-python/src/booping/macros.py` and the stubbed-macro cases you already wrote). Capture whatever the CLI actually does — round-trip or clean error — as the contract, with all four channels asserted, and fix the case description so it no longer claims the newline half is inexpressible. Update `coverage-cross-check.md` if it names the case. Then re-run each milestone's `## Verify`.
