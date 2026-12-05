@@ -1,0 +1,31 @@
+yes is a string under YAML 1.2 but a boolean under the YAML 1.1 readers use, so it is single-quoted to reload as the string it was written as.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary=yes
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++summary: 'yes'
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=yes
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+summary: 'yes'
+---
+# Body

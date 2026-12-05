@@ -1,0 +1,9 @@
+A plan path that names no file fails with exit 1 and a not-found error, before any pair is parsed.
+
+-- cmd --
+booping frontmatter-update nonexistent.md status=in-progress
+-- exit --
+1
+-- stdout --
+-- stderr --
+error: plan not found: nonexistent.md

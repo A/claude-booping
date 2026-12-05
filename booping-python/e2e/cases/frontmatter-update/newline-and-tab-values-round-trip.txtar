@@ -1,0 +1,39 @@
+A tab typed into the value and a newline rendered from a Jinja string escape both go through
+coercion and land in the file as the characters given.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md 'tabbed=a	b' 'multiline={{ "line one\nline two" }}'
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,9 @@
+ ---
+ title: Foo
+ status: backlog
++tabbed: "a\tb"
++multiline: 'line one
++
++  line two'
+ ---
+ # Body
+-- stderr --
+updated plan.md: tabbed=a	b, multiline=line one
+line two
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+tabbed: "a\tb"
+multiline: 'line one
+
+  line two'
+---
+# Body

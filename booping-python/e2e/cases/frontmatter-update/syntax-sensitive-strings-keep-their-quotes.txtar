@@ -1,0 +1,45 @@
+Values whose plain form is YAML syntax — indicator characters, a colon-space, surrounding spaces — are quoted so each reloads as the string given.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md a=@lead b=*star c=&anchor d=!bang e=%pct 'f=`tick' 'g=a: b' 'h= padded '
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,13 @@
+ ---
+ title: Foo
+ status: backlog
++a: '@lead'
++b: '*star'
++c: '&anchor'
++d: '!bang'
++e: '%pct'
++f: '`tick'
++g: 'a: b'
++h: ' padded '
+ ---
+ # Body
+-- stderr --
+updated plan.md: a=@lead, b=*star, c=&anchor, d=!bang, e=%pct, f=`tick, g=a: b, h= padded 
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+a: '@lead'
+b: '*star'
+c: '&anchor'
+d: '!bang'
+e: '%pct'
+f: '`tick'
+g: 'a: b'
+h: ' padded '
+---
+# Body

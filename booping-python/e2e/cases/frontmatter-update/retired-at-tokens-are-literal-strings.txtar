@@ -1,0 +1,35 @@
+The retired @now and @head tokens, and any other @-prefixed word, are plain literals now — written as quoted strings, never expanded.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md completed=@now commit=@head note=@notatoken
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,8 @@
+ ---
+ title: Foo
+ status: backlog
++completed: '@now'
++commit: '@head'
++note: '@notatoken'
+ ---
+ # Body
+-- stderr --
+updated plan.md: completed=@now, commit=@head, note=@notatoken
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+completed: '@now'
+commit: '@head'
+note: '@notatoken'
+---
+# Body

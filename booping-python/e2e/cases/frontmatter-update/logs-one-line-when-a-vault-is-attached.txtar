@@ -1,0 +1,36 @@
+With a .booping marker above the cwd the run appends exactly one [frontmatter-update] line,
+naming the plan and the changed keys, to the attached vault's log.
+
+-- fixtures/cwd/.booping --
+project_name: probe
+vault_path: ./vault
+-- fixtures/cwd/vault/plans/demo/index.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update vault/plans/demo/index.md status=in-progress
+-- exit --
+0
+-- stdout --
+--- vault/plans/demo/index.md
++++ vault/plans/demo/index.md
+@@ -1,5 +1,5 @@
+ ---
+ title: Foo
+-status: backlog
++status: in-progress
+ ---
+ # Body
+-- stderr --
+updated vault/plans/demo/index.md: status=in-progress
+-- expected/cwd/vault/plans/demo/index.md --
+---
+title: Foo
+status: in-progress
+---
+# Body
+-- expected/cwd/vault/.booping.log --
+[..]Z: [frontmatter-update] vault/plans/demo/index.md status
