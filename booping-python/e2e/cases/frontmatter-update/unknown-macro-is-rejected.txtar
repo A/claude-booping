@@ -1,0 +1,24 @@
+A macro path declared nowhere in config fails with exit 2, the error naming the value and the path, and the file is left untouched.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.date: "2026-01-01"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "status={{ macro('core.macros.nope') }}"
+-- exit --
+2
+-- stdout --
+-- stderr --
+error: value "{{ macro('core.macros.nope') }}": no macro declared at config path: core.macros.nope
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body

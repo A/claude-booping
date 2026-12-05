@@ -1,0 +1,37 @@
+A stub keyed by the macro path plus its arguments pins that one call; a call with other arguments falls back to the stub keyed by the bare path.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.date: bare
+  core.macros.date +%Y-%m-%d: "2026-01-01"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "created={{ macro('core.macros.date', '+%Y-%m-%d') }}" "planned={{ macro('core.macros.date', '+%H:%M') }}"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,7 @@
+ ---
+ title: Foo
+ status: backlog
++created: '2026-01-01'
++planned: bare
+ ---
+ # Body
+-- stderr --
+updated plan.md: created=2026-01-01, planned=bare
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+created: '2026-01-01'
+planned: bare
+---
+# Body

@@ -1,0 +1,31 @@
+--remove alone drops the named key, leaving the other keys and the body.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+business_goal: x
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md --remove business_goal
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,6 +1,5 @@
+ ---
+ title: Foo
+-business_goal: x
+ status: backlog
+ ---
+ # Body
+-- stderr --
+updated plan.md: -business_goal
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body

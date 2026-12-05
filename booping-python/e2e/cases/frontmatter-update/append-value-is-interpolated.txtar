@@ -1,0 +1,35 @@
+An --append value is rendered through the macro global too, then appended verbatim as a string.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.session: abc-123
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+sessions: null
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md --append "sessions={{ macro('core.macros.session') }}"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+-sessions: null
++sessions:
++- abc-123
+ ---
+ # Body
+-- stderr --
+updated plan.md: sessions+=abc-123
+-- expected/cwd/plan.md --
+---
+title: Foo
+sessions:
+- abc-123
+---
+# Body

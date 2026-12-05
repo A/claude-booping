@@ -1,0 +1,37 @@
+A {{ macro(...) }} value resolves from the macro_stubs pinned in the global config without running anything, and the result goes through coercion: a numeric stub lands as an int, the date-time stays a plain string.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.date: 2026-01-01 10:00
+  core.macros.sp: "5"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "planned={{ macro('core.macros.date', '+%Y-%m-%d %H:%M') }}" "sp={{ macro('core.macros.sp') }}"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,7 @@
+ ---
+ title: Foo
+ status: backlog
++planned: 2026-01-01 10:00
++sp: 5
+ ---
+ # Body
+-- stderr --
+updated plan.md: planned=2026-01-01 10:00, sp=5
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+planned: 2026-01-01 10:00
+sp: 5
+---
+# Body
