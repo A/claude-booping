@@ -1,0 +1,32 @@
+--append extends an existing list, keeping the values already in it.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+sessions:
+  - abc-123
+---
+-- cmd --
+booping frontmatter-update plan.md --append sessions=def-456
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ sessions:
+-  - abc-123
++- abc-123
++- def-456
+ ---
+-- stderr --
+updated plan.md: sessions+=def-456
+-- expected/cwd/plan.md --
+---
+title: Foo
+sessions:
+- abc-123
+- def-456
+---

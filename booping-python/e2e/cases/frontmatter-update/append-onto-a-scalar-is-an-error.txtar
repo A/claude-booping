@@ -1,0 +1,19 @@
+--append onto an existing scalar is a user error: exit 1, the key named on stderr, the file untouched.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+-- cmd --
+booping frontmatter-update plan.md --append status=done
+-- exit --
+1
+-- stdout --
+-- stderr --
+error: cannot append to scalar key 'status' in plan.md
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---

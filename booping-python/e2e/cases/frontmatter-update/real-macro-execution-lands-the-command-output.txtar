@@ -1,0 +1,30 @@
+Gap case: a macro declared in the fixture config as a genuine argv command executes across the CLI's subprocess boundary — the asserted value can only come from running it.
+
+-- fixtures/xdg/booping/config.yaml --
+core:
+  macros:
+    e2e_echo:
+      command: [echo, "1"]
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+-- cmd --
+booping frontmatter-update plan.md "stamp={{ macro('core.macros.e2e_echo') }}"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,3 +1,4 @@
+ ---
+ title: Foo
++stamp: 1
+ ---
+-- stderr --
+updated plan.md: stamp=1
+-- expected/cwd/plan.md --
+---
+title: Foo
+stamp: 1
+---

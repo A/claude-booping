@@ -1,0 +1,28 @@
+A value carrying a stubbed macro call is interpolated from the config's top-level macro_stubs and lands in the file as the type its plain form coerces to.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.stamp: "19700101"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+-- cmd --
+booping frontmatter-update plan.md "stamp={{ macro('core.macros.stamp') }}"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,3 +1,4 @@
+ ---
+ title: Foo
++stamp: 19700101
+ ---
+-- stderr --
+updated plan.md: stamp=19700101
+-- expected/cwd/plan.md --
+---
+title: Foo
+stamp: 19700101
+---

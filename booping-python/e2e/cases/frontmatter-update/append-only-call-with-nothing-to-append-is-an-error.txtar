@@ -1,0 +1,17 @@
+An append-only invocation with nothing to append — no pairs, no removals, no appends — is still the nothing-to-do error.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+-- cmd --
+booping frontmatter-update plan.md
+-- exit --
+1
+-- stdout --
+-- stderr --
+error: nothing to do: provide key=value pairs, --append and/or --remove
+-- expected/cwd/plan.md --
+---
+title: Foo
+---

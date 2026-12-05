@@ -1,0 +1,28 @@
+A macro-rendered date-like value is written quoted, so it reloads as the string it was rendered as, not as a date.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.date: "2026-08-12"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+-- cmd --
+booping frontmatter-update plan.md "planned={{ macro('core.macros.date') }}"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,3 +1,4 @@
+ ---
+ title: Foo
++planned: '2026-08-12'
+ ---
+-- stderr --
+updated plan.md: planned=2026-08-12
+-- expected/cwd/plan.md --
+---
+title: Foo
+planned: '2026-08-12'
+---
