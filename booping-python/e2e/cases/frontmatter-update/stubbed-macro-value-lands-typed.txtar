@@ -1,0 +1,33 @@
+A value whose Jinja calls a stubbed macro resolves from the fixture config's macro_stubs and lands in the file with its coerced type.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.count: "5"
+-- cmd --
+booping frontmatter-update plan.md count="{{ macro('core.macros.count') }}"
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+count: 5
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++count: 5
+ ---
+ # Body
+-- stderr --
+updated plan.md: count=5

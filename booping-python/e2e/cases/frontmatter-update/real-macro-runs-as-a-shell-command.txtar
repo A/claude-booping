@@ -1,0 +1,34 @@
+A macro declared as a real argv command executes and its actual output lands in the frontmatter — live execution across the CLI subprocess boundary.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- fixtures/xdg/booping/config.yaml --
+core:
+  macros:
+    echo: ["echo", "1"]
+-- cmd --
+booping frontmatter-update plan.md flag="{{ macro('core.macros.echo') }}"
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+flag: 1
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++flag: 1
+ ---
+ # Body
+-- stderr --
+updated plan.md: flag=1
