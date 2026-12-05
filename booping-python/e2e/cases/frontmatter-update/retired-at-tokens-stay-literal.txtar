@@ -1,0 +1,31 @@
+Retired `@`-tokens (`@head`, `@now`) and other `@`-prefixed values are literals, never interpolated.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md head=@head now=@now other=@notatoken
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,7 @@
+ ---
+ title: Foo
++head: '@head'
++now: '@now'
++other: '@notatoken'
+ ---
+ # Body
+-- stderr --
+updated plan.md: head=@head, now=@now, other=@notatoken
+-- expected/cwd/plan.md --
+---
+title: Foo
+head: '@head'
+now: '@now'
+other: '@notatoken'
+---
+# Body

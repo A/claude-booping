@@ -1,0 +1,31 @@
+A newline-and-tab-bearing value goes through coercion and lands whatever the emitter does with it — the raw characters cannot sit on the one-line `cmd`, so the value reaches the CLI through a stubbed macro whose stub carries them as YAML escapes.
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.mixed: "first\nsecond\tthird"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "summary={{ macro('core.macros.mixed') }}"
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: "first\nsecond\tthird"
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=first
+second	third
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: "first\nsecond\tthird"
+---
+# Body
+-- exit --
+0

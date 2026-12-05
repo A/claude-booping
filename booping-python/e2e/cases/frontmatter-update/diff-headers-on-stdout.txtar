@@ -1,0 +1,27 @@
+The stdout contract is a unified diff: `--- `/`+++ ` headers naming the plan and an `@@` hunk carrying unchanged lines as context.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+type: feature
+status: backlog
+sp: 5
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md status=in-progress
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,7 +1,7 @@
+ ---
+ title: Foo
+ type: feature
+-status: backlog
++status: in-progress
+ sp: 5
+ ---
+ # Body
+-- stderr --
+updated plan.md: status=in-progress

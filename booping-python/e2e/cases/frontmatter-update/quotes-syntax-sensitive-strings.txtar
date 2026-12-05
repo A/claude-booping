@@ -1,0 +1,41 @@
+Syntax-sensitive strings — `@lead`, `*star`, `&anchor`, `!bang`, `%pct`, a backtick, `a: b`, padded spaces — keep the quoting they need to reload as themselves.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "summary=@lead" "note=*star" "anchor=&anchor" "bang=!bang" "pct=%pct" "tick=`tick" "colon=a: b" "padded= padded "
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,12 @@
+ ---
+ title: Foo
++summary: '@lead'
++note: '*star'
++anchor: '&anchor'
++bang: '!bang'
++pct: '%pct'
++tick: '`tick'
++colon: 'a: b'
++padded: ' padded '
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=@lead, note=*star, anchor=&anchor, bang=!bang, pct=%pct, tick=`tick, colon=a: b, padded= padded 
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: '@lead'
+note: '*star'
+anchor: '&anchor'
+bang: '!bang'
+pct: '%pct'
+tick: '`tick'
+colon: 'a: b'
+padded: ' padded '
+---
+# Body
