@@ -1,0 +1,29 @@
+The YAML-1.1 boolean word `yes` stays a string: it lands single-quoted so it reloads
+as `yes`, not as `True`.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary=yes
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: 'yes'
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=yes
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: 'yes'
+---
+# Body
+-- exit --
+0

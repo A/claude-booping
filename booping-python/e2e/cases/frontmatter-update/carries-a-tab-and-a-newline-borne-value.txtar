@@ -1,0 +1,34 @@
+Gap case: a value carrying a tab and a newline (delivered through a stubbed macro, the
+only way the txtar cmd format can carry one) round-trips through the file unmangled or
+errors cleanly — whichever the CLI does, this records it as the contract.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.multiline: "a\tb\nc"
+-- cmd --
+booping frontmatter-update plan.md summary="{{ macro('core.multiline') }}"
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: "a\tb\nc"
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=a	b
+c
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: "a\tb\nc"
+---
+# Body
+-- exit --
+0

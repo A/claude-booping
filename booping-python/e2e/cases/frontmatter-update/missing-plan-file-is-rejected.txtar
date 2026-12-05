@@ -1,0 +1,9 @@
+A missing plan file is a user error: exit 1, the message on stderr, nothing written.
+
+-- cmd --
+booping frontmatter-update nope.md status=in-progress
+-- stdout --
+-- stderr --
+error: plan not found: nope.md
+-- exit --
+1

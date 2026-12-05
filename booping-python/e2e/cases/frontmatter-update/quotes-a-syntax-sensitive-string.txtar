@@ -1,0 +1,30 @@
+A syntax-sensitive string (`*star`, an alias indicator) is quoted so it reloads as the
+literal it was written as; the family's other forms (@lead, &anchor, !bang, %pct, a colon
+pair, padding) follow the same quoting rule.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary='*star'
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: '*star'
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=*star
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: '*star'
+---
+# Body
+-- exit --
+0
