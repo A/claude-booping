@@ -1,0 +1,28 @@
+A value in the plain form of its YAML type lands unquoted as that type.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md blocked=true
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++blocked: true
+ ---
+ # Body
+-- stderr --
+updated plan.md: blocked=true
+-- expected/cwd/plan.md --
+---
+title: Foo
+blocked: true
+---
+# Body
+-- exit --
+0

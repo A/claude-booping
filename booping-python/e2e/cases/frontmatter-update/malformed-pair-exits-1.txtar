@@ -1,0 +1,21 @@
+A pair without = exits 1; the plan file is left byte-for-byte alone.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md noequals
+-- stdout --
+-- stderr --
+error: malformed key=value pair: 'noequals'
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- exit --
+1

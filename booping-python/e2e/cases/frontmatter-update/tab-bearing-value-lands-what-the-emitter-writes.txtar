@@ -1,0 +1,28 @@
+A tab-bearing value survives shlex inside quotes and lands whatever the emitter writes for it (newlines cannot be expressed in the line-based cmd format at all).
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary="a	b"
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: "a\tb"
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=a	b
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: "a\tb"
+---
+# Body
+-- exit --
+0

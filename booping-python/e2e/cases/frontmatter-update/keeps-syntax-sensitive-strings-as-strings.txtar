@@ -1,0 +1,42 @@
+Every syntax-sensitive string keeps its value through the file, quoted only where a plain form would reload as another type.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md at=@lead star=*star anchor=&anchor bang=!bang pct=%pct tick=`tick colon="a: b" padded=" padded "
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,12 @@
+ ---
+ title: Foo
++at: '@lead'
++star: '*star'
++anchor: '&anchor'
++bang: '!bang'
++pct: '%pct'
++tick: '`tick'
++colon: 'a: b'
++padded: ' padded '
+ ---
+ # Body
+-- stderr --
+updated plan.md: at=@lead, star=*star, anchor=&anchor, bang=!bang, pct=%pct, tick=`tick, colon=a: b, padded= padded 
+-- expected/cwd/plan.md --
+---
+title: Foo
+at: '@lead'
+star: '*star'
+anchor: '&anchor'
+bang: '!bang'
+pct: '%pct'
+tick: '`tick'
+colon: 'a: b'
+padded: ' padded '
+---
+# Body
+-- exit --
+0

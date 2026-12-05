@@ -1,0 +1,9 @@
+A plan path that is not a file exits 1 naming it on stderr; nothing is written.
+
+-- cmd --
+booping frontmatter-update missing.md status=in-progress
+-- stdout --
+-- stderr --
+error: plan not found: missing.md
+-- exit --
+1

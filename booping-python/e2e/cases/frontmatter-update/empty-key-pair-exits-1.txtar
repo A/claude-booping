@@ -1,0 +1,21 @@
+A pair with an empty key exits 1; the plan file is left alone.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md =value
+-- stdout --
+-- stderr --
+error: empty key in pair: '=value'
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- exit --
+1

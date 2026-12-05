@@ -1,0 +1,28 @@
+A string whose plain form reloads under YAML 1.1 as another type (yes) is single-quoted.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary=yes
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: 'yes'
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=yes
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: 'yes'
+---
+# Body
+-- exit --
+0
