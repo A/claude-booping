@@ -1,0 +1,28 @@
+An empty value lands as the empty string, quoted so it survives the reload.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary=
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++summary: ''
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=
+-- expected/cwd/plan.md --
+---
+title: Foo
+summary: ''
+---
+# Body
+-- exit --
+0
