@@ -1,0 +1,30 @@
+A null value lands as a YAML null.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md retro=null
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+retro: null
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++retro: null
+ ---
+ # Body
+-- stderr --
+updated plan.md: retro=null

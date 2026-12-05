@@ -1,0 +1,37 @@
+Gap case: values carrying a newline and a tab pass through coercion and land in the file as the CLI actually writes them.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md note="{{ 'first\nsecond' }}" tag="{{ 'x\ty' }}"
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+note: 'first
+
+  second'
+tag: "x\ty"
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,9 @@
+ ---
+ title: Foo
+ status: backlog
++note: 'first
++
++  second'
++tag: "x\ty"
+ ---
+ # Body
+-- stderr --
+updated plan.md: note=first
+second, tag=x	y

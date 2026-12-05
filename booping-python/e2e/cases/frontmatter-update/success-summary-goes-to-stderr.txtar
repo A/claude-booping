@@ -1,0 +1,23 @@
+The updated summary lands on stderr; stdout carries only the diff.
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md status=in-progress
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,5 @@
+ ---
+ title: Foo
+-status: backlog
++status: in-progress
+ ---
+ # Body
+-- stderr --
+updated plan.md: status=in-progress
+-- exit --
+0
