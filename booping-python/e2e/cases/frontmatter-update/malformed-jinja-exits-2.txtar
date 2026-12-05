@@ -1,0 +1,19 @@
+A value that is malformed Jinja exits 2 with the offending value on stderr; the file is left alone.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "summary={{ macro( }}"
+-- stdout --
+-- stderr --
+error: value '{{ macro( }}': TemplateSyntaxError: unexpected '}', expected ')'
+-- expected/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- exit --
+2

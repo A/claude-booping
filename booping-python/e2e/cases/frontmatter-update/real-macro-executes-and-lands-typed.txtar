@@ -1,0 +1,32 @@
+A macro declared as a real argv command in the global config tier executes through the CLI's subprocess boundary: the value that lands can only come from running it, arguments included.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- fixtures/xdg/booping/config.yaml --
+core:
+  macros:
+    echo: ["echo"]
+-- cmd --
+booping frontmatter-update plan.md count="{{ macro('core.macros.echo', '7') }}"
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++count: 7
+ ---
+ # Body
+-- stderr --
+updated plan.md: count=7
+-- expected/cwd/plan.md --
+---
+title: Foo
+count: 7
+---
+# Body
+-- exit --
+0

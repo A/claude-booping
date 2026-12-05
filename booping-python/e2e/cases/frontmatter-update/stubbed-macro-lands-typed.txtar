@@ -1,0 +1,31 @@
+A value that is a stubbed macro call renders to the stub and lands typed in the file — the stub never executes anything.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.count: "42"
+-- cmd --
+booping frontmatter-update plan.md count="{{ macro('core.macros.count') }}"
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++count: 42
+ ---
+ # Body
+-- stderr --
+updated plan.md: count=42
+-- expected/cwd/plan.md --
+---
+title: Foo
+count: 42
+---
+# Body
+-- exit --
+0

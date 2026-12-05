@@ -1,0 +1,19 @@
+A macro call naming a path no macro is declared at exits 2 with the path on stderr; the file is left alone.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md count="{{ macro('core.macros.nope') }}"
+-- stdout --
+-- stderr --
+error: value "{{ macro('core.macros.nope') }}": no macro declared at config path: core.macros.nope
+-- expected/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- exit --
+2
