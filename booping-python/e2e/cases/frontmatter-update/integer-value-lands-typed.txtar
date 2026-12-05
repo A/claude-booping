@@ -1,0 +1,31 @@
+An integer value lands typed: unquoted in the file.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md sp=23
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+sp: 23
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++sp: 23
+ ---
+ # Body
+-- stderr --
+updated plan.md: sp=23

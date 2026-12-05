@@ -1,0 +1,35 @@
+Gap case: a value carrying both a newline and a tab reaches the file through a stubbed macro (the line-based cmd format cannot carry a raw newline, so the stub value carries both) and round-trips unmangled — the file records the YAML double-quoted escapes `\t`/`\n`, which reload as the exact tab/newline value; stderr echoes the raw characters.
+
+-- fixtures/xdg/booping/config.yaml --
+macro_stubs:
+  core.macros.two-line: "first\tsecond\ncontinued"
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md summary="{{ macro('core.macros.two-line') }}"
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+summary: "first\tsecond\ncontinued"
+---
+# Body
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,5 +1,6 @@
+ ---
+ title: Foo
+ status: backlog
++summary: "first\tsecond\ncontinued"
+ ---
+ # Body
+-- stderr --
+updated plan.md: summary=first	second
+continued
