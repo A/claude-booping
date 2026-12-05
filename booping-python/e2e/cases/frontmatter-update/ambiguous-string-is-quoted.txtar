@@ -1,0 +1,42 @@
+Values whose plain form would reload as another type, or that carry YAML-significant characters, are written quoted so they reload as the strings they were written as.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md s1=@lead s2=*star s3=&anchor s4=!bang s5=%pct 's6=`tick' 's7=a: b' s8=" padded "
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,12 @@
+ ---
+ title: Foo
++s1: '@lead'
++s2: '*star'
++s3: '&anchor'
++s4: '!bang'
++s5: '%pct'
++s6: '`tick'
++s7: 'a: b'
++s8: ' padded '
+ ---
+ # Body
+-- stderr --
+updated plan.md: s1=@lead, s2=*star, s3=&anchor, s4=!bang, s5=%pct, s6=`tick, s7=a: b, s8= padded 
+-- expected/cwd/plan.md --
+---
+title: Foo
+s1: '@lead'
+s2: '*star'
+s3: '&anchor'
+s4: '!bang'
+s5: '%pct'
+s6: '`tick'
+s7: 'a: b'
+s8: ' padded '
+---
+# Body

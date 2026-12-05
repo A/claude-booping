@@ -1,0 +1,19 @@
+An invocation with no pairs, no --remove and no --append is a user error naming what it wants.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+-- cmd --
+booping frontmatter-update plan.md
+-- exit --
+1
+-- stdout --
+-- stderr --
+error: nothing to do: provide key=value pairs, --append and/or --remove
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---

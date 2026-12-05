@@ -1,0 +1,26 @@
+A marker without vault_path: resolves the vault under the fixture home's ~/Claude/{project}; the run's log line lands there — the write follows HOME. (The corpus pins HOME to a fixture root in every case, so no case can reach a machine's real home.)
+
+-- fixtures/cwd/.booping --
+project_name: probe
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+-- cmd --
+booping frontmatter-update plan.md status=in-progress
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,4 @@
+ ---
+ title: Foo
+-status: backlog
++status: in-progress
+ ---
+-- stderr --
+updated plan.md: status=in-progress
+-- expected/home/Claude/probe/.booping.log --
+[..]Z: [frontmatter-update] plan.md status

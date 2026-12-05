@@ -1,0 +1,19 @@
+A pair without = is a user error: exit 1, the offending pair named on stderr, the file untouched.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---
+-- cmd --
+booping frontmatter-update plan.md noequals
+-- exit --
+1
+-- stdout --
+-- stderr --
+error: malformed key=value pair: 'noequals'
+-- expected/cwd/plan.md --
+---
+title: Foo
+status: backlog
+---

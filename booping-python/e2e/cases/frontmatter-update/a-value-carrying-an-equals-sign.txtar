@@ -1,0 +1,25 @@
+A value may carry equals signs: the pair splits on the first one only, and the whole rest is the value.
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+-- cmd --
+booping frontmatter-update plan.md "goal=a = b"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,3 +1,4 @@
+ ---
+ title: Foo
++goal: a = b
+ ---
+-- stderr --
+updated plan.md: goal=a = b
+-- expected/cwd/plan.md --
+---
+title: Foo
+goal: a = b
+---

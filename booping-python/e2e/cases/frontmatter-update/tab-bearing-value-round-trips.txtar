@@ -1,0 +1,28 @@
+Gap case: a value bearing a literal tab is written double-quoted with its escape, so it round-trips through the file unmangled. (Newline-bearing values cannot be expressed in a cmd line — the runner splits sections on newlines — so this case pins the tab branch of the gap.)
+
+-- fixtures/cwd/plan.md --
+---
+title: Foo
+---
+# Body
+-- cmd --
+booping frontmatter-update plan.md "note=a	b"
+-- exit --
+0
+-- stdout --
+--- plan.md
++++ plan.md
+@@ -1,4 +1,5 @@
+ ---
+ title: Foo
++note: "a\tb"
+ ---
+ # Body
+-- stderr --
+updated plan.md: note=a	b
+-- expected/cwd/plan.md --
+---
+title: Foo
+note: "a\tb"
+---
+# Body
